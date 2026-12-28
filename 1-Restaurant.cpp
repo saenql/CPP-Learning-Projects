@@ -10,7 +10,6 @@ struct menuItem {
     int price;
 }
 
-int main() {
     map<string,vector<menuItem>> Menu = {
         {"Main Dishes", {
             {"Chicken Alfredo", 15.99},
@@ -29,5 +28,8 @@ int main() {
         }}
 
     }
+
+string displayMenu() {
+    for (const auto& pair : )
 }
 
