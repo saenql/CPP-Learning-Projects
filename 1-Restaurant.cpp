@@ -3,8 +3,31 @@
 #include <string>
 #include <vector>
 
-std::map<string, double, int>dict = {
-    {7.99, Ham Cheeseburger},
-    {1.99, Vanillia Ice Cream},
-    {}
+using namespace std;
+
+struct menuItem {
+    std::string name;
+    int price;
 }
+
+int main() {
+    map<string,vector<menuItem>> Menu = {
+        {"Main Dishes", {
+            {"Chicken Alfredo", 15.99},
+            {"Spaghetti", 12.99},
+            {"Ratatouille", 24.99}
+        }}
+        {"Drinks", {
+            {"Water", 0},
+            {"Soda",1.99},
+            {"Coffee",4.99}
+        }}
+        {"Desserts", {
+            {"Ice Cream",2.49},
+            {"Cake",6.99},
+            {"Tiramisu", 5.99}
+        }}
+
+    }
+}
+
