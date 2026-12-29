@@ -9,8 +9,11 @@ struct menuItem {
     std::string name;
     double price;
 };
+using MenuType = map<string,vector<menuItem>>;
 
-const map<string,vector<menuItem>>Menu = {
+
+
+const MenuType Menu = {
         {"Main Dishes", {
             {"Chicken Alfredo", 15.99},
             {"Spaghetti", 12.99},
@@ -30,6 +33,6 @@ const map<string,vector<menuItem>>Menu = {
     };
 
 void displayMenu(const MenuType& menu) {
-    cout men;
-}
+    for 
+};
 
