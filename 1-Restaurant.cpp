@@ -7,29 +7,29 @@ using namespace std;
 
 struct menuItem {
     std::string name;
-    int price;
-}
+    double price;
+};
 
-    map<string,vector<menuItem>> Menu = {
+const map<string,vector<menuItem>>Menu = {
         {"Main Dishes", {
             {"Chicken Alfredo", 15.99},
             {"Spaghetti", 12.99},
             {"Ratatouille", 24.99}
-        }}
+        }},
         {"Drinks", {
             {"Water", 0},
             {"Soda",1.99},
             {"Coffee",4.99}
-        }}
+        }},
         {"Desserts", {
             {"Ice Cream",2.49},
             {"Cake",6.99},
             {"Tiramisu", 5.99}
         }}
 
-    }
+    };
 
-string displayMenu() {
-    for (const auto& pair : )
+void displayMenu(const MenuType& menu) {
+    cout men;
 }
 
