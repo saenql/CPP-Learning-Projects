@@ -36,10 +36,10 @@ const MenuType Menu = {
 void displayMenu(const MenuType& menu) {
     for (const auto& [category, items] : menu) {
         system("Color E4");
-        cout << category << "\n";
+        cout << "\n"<<category << "\n";
         for (const auto& item:items) {
             system("Color 07");
-            cout << item.name << item.price;
+            cout << item.name << item.price << "\n";
         }
     }
 };
