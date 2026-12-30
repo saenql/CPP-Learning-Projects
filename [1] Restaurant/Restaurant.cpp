@@ -3,8 +3,10 @@
 #include <string>
 #include <vector>
 #include <stdlib.h>
+#include <list>
 
 using namespace std;
+bool HasWater = false;
 
 struct menuItem {
     std::string name;
@@ -36,13 +38,27 @@ const MenuType Menu = {
 void displayMenu(const MenuType& menu) {
     for (const auto& [category, items] : menu) {
         system("Color E4");
-        cout << "\n"<<category << "\n";
+        cout << "\n---"<<category << "---\n";
         for (const auto& item:items) {
             system("Color 07");
-            cout << item.name << item.price << "\n";
+            cout << item.name << "\t$" <<item.price << "\n";
         }
     }
 };
+
+void displayOptions() {
+    const std::list<string, list>Choices {
+        {"View menu", {"Main Menu", "Kids' Menu"}},
+        {"Order"},
+        {"Check out"},
+    };
+    if (HasWater == true) {
+        Choices.push_back("Refill Water");
+    }
+    for () {
+        
+    }
+}
 
 int main() {
     displayMenu(Menu);
