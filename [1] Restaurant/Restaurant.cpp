@@ -3,7 +3,6 @@
 #include <string>
 #include <vector>
 #include <stdlib.h>
-#include <list>
 
 using namespace std;
 bool HasWater = false;
@@ -54,7 +53,7 @@ string askInput(const string& Question) {
 }
 
 void displayOptions() {
-    std::list<string> Choices {
+    std::vector<string> Choices {
         {"View menu"},
         {"Order"},
         {"Check out"},
@@ -73,6 +72,9 @@ void displayOptions() {
 
 
 int main() {
-    displayMenu(Menu);
+    cout << "Welcome to The Restaurant!\n";
     displayOptions();
+    string ChosenOption;
+    ChosenOption = askInput("Choose an action");
+
 }
