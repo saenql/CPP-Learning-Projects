@@ -46,20 +46,33 @@ void displayMenu(const MenuType& menu) {
     }
 };
 
+string askInput(const string& Question) {
+    cout << Question << ": ";
+    string Answer;
+    cin >> Answer;
+    return Answer;
+}
+
 void displayOptions() {
-    const std::list<string, list>Choices {
-        {"View menu", {"Main Menu", "Kids' Menu"}},
+    std::list<string> Choices {
+        {"View menu"},
         {"Order"},
         {"Check out"},
     };
     if (HasWater == true) {
         Choices.push_back("Refill Water");
+    } else {
+        HasWater = false;
     }
-    for () {
-        
+    int index = 1;
+    for (const auto& Option : Choices ) {
+        cout << "["<<index<<"] "<<Option<<"\n";
+        index++;
     }
 }
 
+
 int main() {
     displayMenu(Menu);
+    displayOptions();
 }
