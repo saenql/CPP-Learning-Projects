@@ -10,6 +10,7 @@ bool HasWater = false;
 int WaterAmount = 3;
 double PurchasedMealsPrice;
 double const TAX = 1.06;
+vector PurchasedItemsList
 
 struct menuItem {
     std::string name;
