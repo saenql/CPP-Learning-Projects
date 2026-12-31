@@ -3,11 +3,13 @@
 #include <string>
 #include <vector>
 #include <stdlib.h>
+#include <list>
 
 
 using namespace std;
 bool HasWater = false;
 int WaterAmount = 3;
+list<string> PurchasedMeals;
 
 struct menuItem {
     std::string name;
@@ -86,7 +88,15 @@ int main() {
         int ChoiceIndex = std::stoi(ChoiceChosen)-1;
     } 
     else if (ChoiceIndex ==2) {
-        // order optoin
+        string OrderedFood;
+        OrderedFood = askInput("What would you like to order: ");
+        for (const auto& [category, items] : Menu) { 
+            for (const auto& item : items) {
+                if (OrderedFood == item.name) {
+                    
+                }
+            }
+        }
     }
     else if (ChoiceIndex ==3) {
         //Pay 
