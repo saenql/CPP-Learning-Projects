@@ -3,13 +3,12 @@
 #include <string>
 #include <vector>
 #include <stdlib.h>
-#include <list>
 
 
 using namespace std;
 bool HasWater = false;
 int WaterAmount = 3;
-list<string> PurchasedMeals;
+double PurchasedMeals;
 
 struct menuItem {
     std::string name;
@@ -49,10 +48,23 @@ void displayMenu(const MenuType& menu) {
     }
 };
 
+#include <limits>
+#include <string>
+#include <iostream>
+
 string askInput(const string& Question) {
     cout << Question << ": ";
     string Answer;
-    cin >> Answer;
+
+    // Clear any leftover '\n' if a previous `cin >>` ran before this call.
+    if (cin.peek() == '\n') {
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+
+    if (!getline(cin, Answer)) {
+        cin.clear();
+        return "";
+    }
     return Answer;
 }
 
@@ -80,23 +92,31 @@ int main() {
     string ChoiceChosen; 
     displayOptions();
     ChoiceChosen = askInput("Choose an action");
-    int ChoiceIndex = std::stoi(ChoiceChosen)-1;
+    int ChoiceIndex = std::stoi(ChoiceChosen);
     cout << ChoiceIndex;
     if (ChoiceIndex == 1) {
         displayMenu(Menu);
         ChoiceChosen = askInput("Choose an action");
-        int ChoiceIndex = std::stoi(ChoiceChosen)-1;
+        int ChoiceIndex = std::stoi(ChoiceChosen);
     } 
     else if (ChoiceIndex ==2) {
         string OrderedFood;
-        OrderedFood = askInput("What would you like to order: ");
+        OrderedFood = askInput("What would you like to order");
+        bool Found = false;
         for (const auto& [category, items] : Menu) { 
             for (const auto& item : items) {
                 if (OrderedFood == item.name) {
-                    
+                    PurchasedMeals += item.price;
+                    cout << item.name << " has been purchased.";
+                    Found = true;
+                }
                 }
             }
+
+        if (Found == false) {
+          cout << OrderedFood << " is not on our menu. Sorry!";
         }
+    
     }
     else if (ChoiceIndex ==3) {
         //Pay 
