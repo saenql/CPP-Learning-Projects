@@ -8,7 +8,8 @@
 using namespace std;
 bool HasWater = false;
 int WaterAmount = 3;
-double PurchasedMeals;
+double PurchasedMealsPrice;
+double const TAX = 1.06;
 
 struct menuItem {
     std::string name;
@@ -16,7 +17,44 @@ struct menuItem {
 };
 using MenuType = map<string,vector<menuItem>>;
 
+#include <iomanip>
 
+void PrintReceipt(const MenuType& menu, const std::vector<std::string>& PurchasedItemsList) {
+    // 1. Build a quick name -> price lookup from Menu
+    std::map<std::string, double> priceLookup;
+    for (const auto& [category, items] : menu) {
+        for (const auto& item : items) {
+            priceLookup[item.name] = item.price;
+        }
+    }
+
+    // 2. Count how many times each item was ordered
+    std::map<std::string, int> counts;
+    for (const auto& name : PurchasedItemsList) {
+        counts[name]++;
+    }
+
+    // 3. Print formatted receipt
+    double grandTotal = 0.0;
+    std::cout << "\n========== RECEIPT ==========\n";
+    std::cout << std::fixed << std::setprecision(2);
+
+    for (const auto& [name, count] : counts) {
+        double unitPrice = priceLookup.count(name) ? priceLookup[name] : 0.0;
+        double lineTotal = unitPrice * count;
+        grandTotal += lineTotal;
+
+        std::string label = name + " x" + std::to_string(count);
+        std::cout << std::left << std::setw(24) << label
+                  << std::right << std::setw(7) << ("$" + std::to_string(lineTotal).substr(0, 5)) // or print lineTotal directly below
+                  << "\n";
+    }
+
+    std::cout << "-----------------------------\n";
+    std::cout << std::left << std::setw(24) << "Total"
+              << std::right << "$" << grandTotal << "\n";
+    std::cout << "=============================\n";
+}
 
 const MenuType Menu = {
         {"Main Dishes", {
@@ -49,8 +87,6 @@ void displayMenu(const MenuType& menu) {
 };
 
 #include <limits>
-#include <string>
-#include <iostream>
 
 string askInput(const string& Question) {
     cout << Question << ": ";
@@ -89,40 +125,57 @@ void displayOptions() {
 
 int main() {
     cout << "Welcome to The Restaurant!\n";
-    string ChoiceChosen; 
-    displayOptions();
-    ChoiceChosen = askInput("Choose an action");
-    int ChoiceIndex = std::stoi(ChoiceChosen);
-    cout << ChoiceIndex;
-    if (ChoiceIndex == 1) {
-        displayMenu(Menu);
-        ChoiceChosen = askInput("Choose an action");
-        int ChoiceIndex = std::stoi(ChoiceChosen);
-    } 
-    else if (ChoiceIndex ==2) {
-        string OrderedFood;
-        OrderedFood = askInput("What would you like to order");
-        bool Found = false;
-        for (const auto& [category, items] : Menu) { 
-            for (const auto& item : items) {
-                if (OrderedFood == item.name) {
-                    PurchasedMeals += item.price;
-                    cout << item.name << " has been purchased.";
-                    Found = true;
-                }
+
+    while (true) {
+        displayOptions();
+        string ChoiceChosen = askInput("Choose an action");
+
+        int ChoiceIndex = 0;
+        try {
+            ChoiceIndex = std::stoi(ChoiceChosen);
+        } catch (...) {
+            cout << "Please enter a number.\n\n";
+            continue;
+        }
+
+        if (ChoiceIndex == 1) {
+            displayMenu(Menu);
+            string back = askInput("\nGo back and view actions (y)");
+            if (back != "y") {
+                break;
+            }
+        } else if (ChoiceIndex == 2) {
+            string OrderedFood = askInput("What would you like to order");
+            bool Found = false;
+
+            for (const auto& [category, items] : Menu) {
+                for (const auto& item : items) {
+                    if (OrderedFood == item.name) {
+                        PurchasedMealsPrice += item.price;
+                        cout << item.name << " has been purchased.\n\n";
+                        Found = true;
+                        if (OrderedFood == "Water") {
+                            HasWater = true;
+                        }
+                    }
                 }
             }
 
-        if (Found == false) {
-          cout << OrderedFood << " is not on our menu. Sorry!";
+            if (!Found) {
+                cout << OrderedFood << " is not on our menu. Sorry!\n\n";
+            }
+        } else if (ChoiceIndex == 3) {
+            cout << "Checking out. Total: $" << PurchasedMealsPrice << "\n";
+            break;
+        } else if (ChoiceIndex == 4 && HasWater) {
+            if (WaterAmount == 0) {
+                WaterAmount = 3;
+                cout << "Water refilled.\n\n";
+            } else {
+                cout << "A refill would cause an overflow. Sorry.\n\n";
+            }
+        } else {
+            cout << "Invalid choice.\n\n";
         }
-    
     }
-    else if (ChoiceIndex ==3) {
-        //Pay 
-    }
-    else if (ChoiceIndex ==4) {
-
-    }
-    
 }
