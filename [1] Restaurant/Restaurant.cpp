@@ -4,8 +4,10 @@
 #include <vector>
 #include <stdlib.h>
 
+
 using namespace std;
 bool HasWater = false;
+int WaterAmount = 3;
 
 struct menuItem {
     std::string name;
@@ -73,8 +75,24 @@ void displayOptions() {
 
 int main() {
     cout << "Welcome to The Restaurant!\n";
+    string ChoiceChosen; 
     displayOptions();
-    string ChosenOption;
-    ChosenOption = askInput("Choose an action");
+    ChoiceChosen = askInput("Choose an action");
+    int ChoiceIndex = std::stoi(ChoiceChosen)-1;
+    cout << ChoiceIndex;
+    if (ChoiceIndex == 1) {
+        displayMenu(Menu);
+        ChoiceChosen = askInput("Choose an action");
+        int ChoiceIndex = std::stoi(ChoiceChosen)-1;
+    } 
+    else if (ChoiceIndex ==2) {
+        // order optoin
+    }
+    else if (ChoiceIndex ==3) {
+        //Pay 
+    }
+    else if (ChoiceIndex ==4) {
 
+    }
+    
 }
