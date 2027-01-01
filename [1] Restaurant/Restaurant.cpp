@@ -10,7 +10,7 @@ bool HasWater = false;
 int WaterAmount = 3;
 double PurchasedMealsPrice;
 double const TAX = 1.06;
-vector PurchasedItemsList
+vector<string> PurchasedItemsList;
 
 struct menuItem {
     std::string name;
@@ -153,6 +153,7 @@ int main() {
                 for (const auto& item : items) {
                     if (OrderedFood == item.name) {
                         PurchasedMealsPrice += item.price;
+                        PurchasedItemsList.push_back(item.name);
                         cout << item.name << " has been purchased.\n\n";
                         Found = true;
                         if (OrderedFood == "Water") {
