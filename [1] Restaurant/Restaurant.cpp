@@ -9,7 +9,7 @@ using namespace std;
 bool HasWater = false;
 int WaterAmount = 3;
 double PurchasedMealsPrice;
-double const TAX = 1.06;
+double const TAX = 0.06;
 vector<string> PurchasedItemsList;
 
 struct menuItem {
@@ -37,7 +37,7 @@ void PrintReceipt(const MenuType& menu, const std::vector<std::string>& Purchase
 
     // 3. Print formatted receipt
     double grandTotal = 0.0;
-    std::cout << "\n========== RECEIPT ==========\n";
+    std::cout << "\n============ RECEIPT ============\n";
     std::cout << std::fixed << std::setprecision(2);
 
     for (const auto& [name, count] : counts) {
@@ -51,10 +51,14 @@ void PrintReceipt(const MenuType& menu, const std::vector<std::string>& Purchase
                   << "\n";
     }
 
-    std::cout << "-----------------------------\n";
-    std::cout << std::left << std::setw(24) << "Total"
-              << std::right << "$" << grandTotal << "\n";
-    std::cout << "=============================\n";
+    std::cout << "---------------------------------\n";
+    std::cout << std::left << std::setw(24) << "Subtotal"
+              << std::right << "$" << grandTotal-PurchasedMealsPrice*0.06 << "\n"
+              << std::left << std::setw(24) << "Tax"
+                  << std::right << PurchasedMealsPrice*0.06 << "\n"
+                  << std::left << std::setw(24) << "Total"
+                  <<std::right << grandTotal;
+    std::cout << "\n=================================\n";
 }
 
 const MenuType Menu = {
@@ -167,7 +171,7 @@ int main() {
                 cout << OrderedFood << " is not on our menu. Sorry!\n\n";
             }
         } else if (ChoiceIndex == 3) {
-            cout << "Checking out. Total: $" << PurchasedMealsPrice << "\n";
+            PrintReceipt(Menu, PurchasedItemsList);
             break;
         } else if (ChoiceIndex == 4 && HasWater) {
             if (WaterAmount == 0) {
